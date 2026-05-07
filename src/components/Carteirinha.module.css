@@ -1,0 +1,272 @@
+.carteiraWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.carteira {
+  width: 85.6mm; /* Standard ID card size CR80 */
+  height: 53.98mm;
+  background-color: white;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  box-sizing: border-box;
+}
+
+/* FRENTE */
+.frente {
+  display: flex;
+  flex-direction: column;
+}
+
+.frenteTop {
+  height: 45%;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  padding: 5px;
+}
+
+.logoContainer {
+  width: 25%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logoFrente {
+  max-width: 100%;
+  max-height: 90%;
+  object-fit: contain;
+}
+
+.headerText {
+  width: 75%;
+  text-align: center;
+  padding-right: 5px;
+}
+
+.churchName {
+  font-size: 8px;
+  font-weight: bold;
+  color: #0b1f40;
+  margin: 0 0 2px 0;
+  line-height: 1.1;
+}
+
+.churchDetails {
+  font-size: 5px;
+  color: #333;
+  line-height: 1.2;
+}
+
+.frenteBottom {
+  height: 55%;
+  background-color: #0b4594; /* Azul escuro */
+  display: flex;
+  padding: 5px;
+  position: relative;
+}
+
+.photoContainer {
+  width: 25%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.photo {
+  width: 100%;
+  height: 80%;
+  object-fit: cover;
+  background-color: white;
+}
+
+.validadeLabel {
+  color: white;
+  font-size: 5px;
+  margin-top: 2px;
+}
+
+.validadeBox {
+  background: white;
+  color: #0b4594;
+  font-size: 6px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 1px;
+}
+
+.fieldsContainer {
+  width: 75%;
+  padding-left: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.fieldGroup {
+  margin-bottom: 2px;
+}
+
+.fieldGroupRow {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 2px;
+}
+
+.fieldLabel {
+  color: white;
+  font-size: 6px;
+  font-weight: bold;
+  margin-left: 2px;
+  margin-bottom: 1px;
+  display: block;
+}
+
+.fieldValue {
+  background: white;
+  color: #000;
+  font-size: 8px;
+  font-weight: 900;
+  padding: 2px 5px;
+  border-radius: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  min-height: 14px;
+}
+
+/* VERSO */
+.verso {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.15;
+  width: 60%;
+  z-index: 0;
+}
+
+.versoContent {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.versoRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.versoField {
+  flex: 1;
+}
+
+.versoLabel {
+  font-size: 6px;
+  font-weight: bold;
+  margin-bottom: 1px;
+  margin-left: 2px;
+  text-transform: uppercase;
+}
+
+.versoValue {
+  border: 1px solid #000;
+  border-radius: 10px;
+  font-size: 8px;
+  font-weight: 900;
+  color: #000;
+  text-align: center;
+  padding: 2px;
+  min-height: 14px;
+  box-sizing: border-box;
+}
+
+.leiText {
+  text-align: center;
+  margin-top: 5px;
+}
+
+.leiTitle {
+  font-size: 6px;
+  font-weight: bold;
+}
+
+.leiDesc {
+  font-size: 5px;
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
+.signatureArea {
+  margin-top: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.signatureLine {
+  width: 60%;
+  border-top: 1px solid #000;
+  margin-bottom: 2px;
+  position: relative;
+}
+
+.signatureImg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 25px; /* adjust based on signature image */
+}
+
+.signatureName {
+  font-size: 5px;
+  font-weight: bold;
+}
+
+.signatureTitle {
+  font-size: 5px;
+}
+
+/* IMPRESSÃO */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printArea, #printArea * {
+    visibility: visible;
+  }
+  #printArea {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    gap: 20px;
+  }
+  .carteira {
+    box-shadow: none;
+    border: 1px solid #ccc; /* Guia de corte opcional */
+  }
+}
