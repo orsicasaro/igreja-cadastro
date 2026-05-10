@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
-import db from '@/lib/db';
+import db, { initDb } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
-    const rows = await db.query('SELECT * FROM members ORDER BY createdAt DESC');
+    await initDb();
+    const rows = await db.query('SELECT * FROM members ORDER BY createdat DESC');
     return NextResponse.json(rows);
   } catch (error: any) {
     console.error(error);
@@ -15,6 +16,7 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
+    await initDb();
     const data = await req.json();
 
     // Verifica se CPF já existe
@@ -25,14 +27,14 @@ export async function POST(req: Request) {
 
     // Gerar número sequencial
     const last = await db.query("SELECT numero FROM members WHERE numero LIKE '2026%' ORDER BY numero DESC LIMIT 1");
-    let proximoNumero = '2026000000';
+    let proximoNumero = '2026000001';
     if (last && last.length > 0 && (last[0] as any).numero) {
       const lastNum = parseInt((last[0] as any).numero, 10);
       proximoNumero = (lastNum + 1).toString();
     }
 
     await db.query(`
-      INSERT INTO members (numero, nome, cpf, dataNascimento, dataMembro, cargo, estadoCivil, setor, whatsapp, email, fotoBase64)
+      INSERT INTO members (numero, nome, cpf, datanascimento, datamembro, cargo, estadocivil, setor, whatsapp, email, fotobase64)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `, [
       proximoNumero,
@@ -57,6 +59,7 @@ export async function POST(req: Request) {
 
 export async function DELETE(req: Request) {
   try {
+    await initDb();
     const { id } = await req.json();
     await db.query('DELETE FROM members WHERE id = ?', [id]);
     return NextResponse.json({ success: true });

@@ -42,15 +42,15 @@ export const initDb = async () => {
         numero TEXT UNIQUE,
         nome TEXT,
         cpf TEXT UNIQUE,
-        dataNascimento TEXT,
-        dataMembro TEXT,
+        datanascimento TEXT,
+        datamembro TEXT,
         cargo TEXT,
-        estadoCivil TEXT,
+        estadocivil TEXT,
         setor TEXT,
         whatsapp TEXT,
         email TEXT,
-        fotoBase64 TEXT,
-        createdAt ${isVercel ? 'TIMESTAMP' : 'DATETIME'} DEFAULT CURRENT_TIMESTAMP
+        fotobase64 TEXT,
+        createdat ${isVercel ? 'TIMESTAMP' : 'DATETIME'} DEFAULT CURRENT_TIMESTAMP
       )
     `;
     await db.query(createTableQuery);

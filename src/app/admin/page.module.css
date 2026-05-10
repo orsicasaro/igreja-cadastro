@@ -62,6 +62,7 @@
   font-weight: bold;
 }
 
+.actionBtn.import { background-color: #2c5282; display: inline-block; cursor: pointer; }
 .actionBtn.excel { background-color: #38a169; }
 .actionBtn.csv { background-color: #d69e2e; }
 .actionBtn.json { background-color: #805ad5; }

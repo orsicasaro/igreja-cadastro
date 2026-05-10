@@ -5,12 +5,16 @@ interface Member {
   numero: string;
   nome: string;
   cpf: string;
-  dataNascimento: string;
-  dataMembro: string;
+  dataNascimento?: string;
+  datanascimento?: string;
+  dataMembro?: string;
+  datamembro?: string;
   cargo: string;
-  estadoCivil: string;
+  estadoCivil?: string;
+  estadocivil?: string;
   setor: string;
-  fotoBase64: string;
+  fotoBase64?: string;
+  fotobase64?: string;
 }
 
 export default function Carteirinha({ member }: { member: Member }) {
@@ -63,7 +67,7 @@ export default function Carteirinha({ member }: { member: Member }) {
         
         <div className={styles.frenteBottom}>
           <div className={styles.photoContainer}>
-            <img src={member.fotoBase64 || 'https://via.placeholder.com/150x200.png?text=FOTO'} alt="Foto do Membro" className={styles.photo} />
+            <img src={member.fotobase64 || member.fotoBase64 || 'https://via.placeholder.com/150x200.png?text=FOTO'} alt="Foto do Membro" className={styles.photo} />
             <span className={styles.validadeLabel}>VALIDADE</span>
             <span className={styles.validadeBox}>{validade}</span>
           </div>
@@ -79,7 +83,7 @@ export default function Carteirinha({ member }: { member: Member }) {
             <div className={styles.fieldGroupRow}>
               <div style={{ flex: 1 }}>
                 <span className={styles.fieldLabel}>NASCIMENTO</span>
-                <div className={styles.fieldValue}>{formatDate(member.dataNascimento)}</div>
+                <div className={styles.fieldValue}>{formatDate(member.datanascimento || member.dataNascimento || '')}</div>
               </div>
             </div>
           </div>
@@ -96,7 +100,7 @@ export default function Carteirinha({ member }: { member: Member }) {
           <div className={styles.versoRow}>
             <div className={styles.versoField}>
               <div className={styles.versoLabel}>ESTADO CIVIL</div>
-              <div className={styles.versoValue}>{member.estadoCivil}</div>
+              <div className={styles.versoValue}>{member.estadocivil || member.estadoCivil}</div>
             </div>
             <div className={styles.versoField}>
               <div className={styles.versoLabel}>FUNÇÃO</div>
@@ -107,7 +111,7 @@ export default function Carteirinha({ member }: { member: Member }) {
           <div className={styles.versoRow}>
             <div className={styles.versoField}>
               <div className={styles.versoLabel}>MEMBRO DESDE</div>
-              <div className={styles.versoValue}>{formatMesAno(member.dataMembro)}</div>
+              <div className={styles.versoValue}>{formatMesAno(member.datamembro || member.dataMembro || '')}</div>
             </div>
             <div className={styles.versoField}>
               <div className={styles.versoLabel}>SETOR</div>

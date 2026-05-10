@@ -60,10 +60,10 @@ export default function AdminPanel() {
       'Número': m.numero,
       'Nome': m.nome,
       'CPF': m.cpf,
-      'Nascimento': m.dataNascimento,
-      'Membro Desde': m.dataMembro,
+      'Nascimento': m.datanascimento || m.dataNascimento,
+      'Membro Desde': m.datamembro || m.dataMembro,
       'Cargo': m.cargo,
-      'Estado Civil': m.estadoCivil,
+      'Estado Civil': m.estadocivil || m.estadoCivil,
       'Setor': m.setor,
       'WhatsApp': m.whatsapp,
       'Email': m.email
@@ -72,6 +72,43 @@ export default function AdminPanel() {
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Membros");
     XLSX.writeFile(wb, "Membros_Igreja.xlsx");
+  };
+
+  const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setLoading(true);
+    const reader = new FileReader();
+    reader.onload = async (evt) => {
+      try {
+        const bstr = evt.target?.result;
+        const wb = XLSX.read(bstr, { type: 'binary' });
+        const wsname = wb.SheetNames[0];
+        const ws = wb.Sheets[wsname];
+        const data = XLSX.utils.sheet_to_json(ws);
+
+        const response = await fetch('/api/membros/import', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ members: data })
+        });
+
+        const result = await response.json();
+        if (response.ok) {
+          alert(`Importação concluída!\nImportados: ${result.importados}\nIgnorados (CPF repetido): ${result.ignorados}`);
+          fetchMembros();
+        } else {
+          alert('Erro na importação: ' + result.error);
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Erro ao processar arquivo Excel.');
+      } finally {
+        setLoading(false);
+      }
+    };
+    reader.readAsBinaryString(file);
   };
 
   const exportCSV = () => {
@@ -124,7 +161,11 @@ export default function AdminPanel() {
         <h2>Painel de Controle - Membros ({membros.length})</h2>
         <div className={styles.actions}>
           <button onClick={fetchMembros} className={styles.actionBtn}>Atualizar Lista</button>
-          <button onClick={exportExcel} className={`${styles.actionBtn} ${styles.excel}`}>Excel</button>
+          <label className={`${styles.actionBtn} ${styles.import}`}>
+            Importar Excel
+            <input type="file" accept=".xlsx, .xls" onChange={handleImport} style={{ display: 'none' }} />
+          </label>
+          <button onClick={exportExcel} className={`${styles.actionBtn} ${styles.excel}`}>Exportar Excel</button>
           <button onClick={exportCSV} className={`${styles.actionBtn} ${styles.csv}`}>Backup CSV</button>
           <button onClick={exportJSON} className={`${styles.actionBtn} ${styles.json}`}>Backup JSON</button>
           <button onClick={printList} className={`${styles.actionBtn} ${styles.pdf}`}>Imprimir Lista (PDF)</button>
